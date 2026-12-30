@@ -1,0 +1,6 @@
+{
+  "name": "Dead Air (1988)",
+  "description": "An 8-bit Game Boy-inspired monochrome acoustic survival and sympathy game featuring real-time echolocation, radio frequency pacification, and live Genie 4 interactive worlds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

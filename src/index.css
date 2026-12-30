@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+:root {
+  --da-void: #0c0b1d;
+  --da-surface: #15132b;
+  --da-panel: #1e1a3a;
+  --da-border: #332e5c;
+  --da-teal: #38d9c0;
+  --da-amber: #f5b841;
+  --da-coral: #ff5c6c;
+  --da-lavender: #a78bfa;
+  --da-mint: #4de09d;
+  --da-cream: #f6f1e7;
+  --da-muted: #9892bd;
+  --font-display: "Silkscreen", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--da-void);
+    color: var(--da-cream);
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+  }
+
+  button {
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  a:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--da-amber);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.pixel-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.crt-soft {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(12, 11, 29, 0) 0px,
+    rgba(12, 11, 29, 0) 3px,
+    rgba(12, 11, 29, 0.14) 3px,
+    rgba(12, 11, 29, 0.14) 4px
+  );
+  pointer-events: none;
+}
+
+.retro-video-tint {
+  filter: contrast(1.12) saturate(1.22) brightness(0.98);
+}
+
+.teal-glow-text {
+  text-shadow: 0 0 18px rgba(56, 217, 192, 0.38);
+}
+
+.amber-glow-text {
+  text-shadow: 0 0 14px rgba(245, 184, 65, 0.38);
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.game-surface {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tactile 1987 analog frequency tuner slider */
+input[type="range"].freq-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-x;
+  height: 36px;
+}
+
+input[type="range"].freq-slider::-webkit-slider-runnable-track {
+  height: 12px;
+  background: linear-gradient(90deg, #1e1a3a 0%, #263c54 50%, #3d2140 100%);
+  border: 1px solid #49427d;
+  border-radius: 999px;
+}
+
+input[type="range"].freq-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 30px;
+  width: 20px;
+  margin-top: -10px;
+  background: #f5b841;
+  border: 2px solid #0c0b1d;
+  border-radius: 5px;
+  box-shadow: 0 0 12px rgba(245, 184, 65, 0.65);
+}
+
+input[type="range"].freq-slider::-moz-range-track {
+  height: 12px;
+  background: linear-gradient(90deg, #1e1a3a 0%, #263c54 50%, #3d2140 100%);
+  border: 1px solid #49427d;
+  border-radius: 999px;
+}
+
+input[type="range"].freq-slider::-moz-range-thumb {
+  height: 30px;
+  width: 20px;
+  background: #f5b841;
+  border: 2px solid #0c0b1d;
+  border-radius: 5px;
+  box-shadow: 0 0 12px rgba(245, 184, 65, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-soft {
+    opacity: 0.35;
+  }
+}
